@@ -1,5 +1,8 @@
 /**
  * 운동 실행 화면 컴포넌트
+ * - 운동 타입에 따른 운동 정보 표시
+ * - 피드백 메시지 렌더링
+ * 
  */
 
 import React, { useState, useEffect, useRef } from 'react';

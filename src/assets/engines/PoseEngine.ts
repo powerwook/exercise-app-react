@@ -1,6 +1,9 @@
 /**
  * 포즈 감지 엔진 (TypeScript)
  * MoveNet을 사용하여 실시간으로 사용자의 포즈를 감지합니다.
+ * - 상체 주요 랜드마크만 감지 및 시각화
+ * - 미러 모드 (좌우 반전) 지원
+ * - 감지된 키포인트를 정규화된 좌표로 반환
  */
 
 import * as poseDetection from '@tensorflow-models/pose-detection';

@@ -1,5 +1,6 @@
 /**
  * 웹캠 포즈 감지 컴포넌트
+ * - PoseEngine을 사용하여 웹캠에서 실시간으로 포즈 감지
  */
 
 import React, { useRef, useEffect, useState } from 'react';

@@ -1,6 +1,9 @@
 /**
  * 피드백 생성 엔진 (TypeScript)
  * 룰베이스 자세 분석 및 피드백 생성
+ * 정규화된 키포인트 좌표(0~1 범위)를 입력받아 자세 분석
+ * 운동 타입별 피드백 로직 구현
+ * 거리 차이 기반 임계값으로 자세 평가
  */
 
 import type { Keypoint, Feedback, ExerciseType } from '../types';
@@ -161,6 +164,7 @@ export class FeedbackEngine {
 
     // 오른쪽 기울기는 양수
     if (noseOffset > 0.04) {
+      // 충분히 오른쪽으로 기울었음
       const tiltAmount = Math.abs(noseOffset);
       if (tiltAmount > 0.09) {
         messages.push('✓ 좋습니다! 목 스트레칭이 잘 되고 있습니다');
@@ -170,12 +174,14 @@ export class FeedbackEngine {
         messages.push('→ 머리를 오른쪽으로 더 기울이세요');
       }
     } else if (noseOffset < -0.04) {
+      // 반대 방향으로 기울어짐
       messages.push('⚠️ 반대 방향입니다. 머리를 오른쪽으로 기울이세요');
       hasWarnings = true;
     } else {
       messages.push('→ 머리를 오른쪽 어깨 방향으로 천천히 기울이세요');
     }
 
+    // 과도한 기울기 방지
     if (leftEar && rightEar) {
       const earYDiff = rightEar.y - leftEar.y;
       if (earYDiff > 0.25) {
