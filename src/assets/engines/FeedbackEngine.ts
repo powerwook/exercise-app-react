@@ -100,10 +100,6 @@ export class FeedbackEngine {
       } else {
         messages.push('→ 머리를 왼쪽으로 더 기울이세요');
       }
-    } else if (noseOffset > 0.04) {
-      // 반대 방향으로 기울어짐
-      messages.push('⚠️ 반대 방향입니다. 머리를 왼쪽으로 기울이세요');
-      hasWarnings = true;
     } else {
       // 거의 기울어지지 않음
       messages.push('→ 머리를 왼쪽 어깨 방향으로 천천히 기울이세요');
@@ -173,10 +169,6 @@ export class FeedbackEngine {
       } else {
         messages.push('→ 머리를 오른쪽으로 더 기울이세요');
       }
-    } else if (noseOffset < -0.04) {
-      // 반대 방향으로 기울어짐
-      messages.push('⚠️ 반대 방향입니다. 머리를 오른쪽으로 기울이세요');
-      hasWarnings = true;
     } else {
       messages.push('→ 머리를 오른쪽 어깨 방향으로 천천히 기울이세요');
     }
@@ -239,26 +231,17 @@ export class FeedbackEngine {
       } else {
         messages.push('→ 왼팔을 가슴 앞으로 교차시켜주세요');
       }
-
-      return {
-        status: hasWarnings ? 'warning' : 'good',
-        messages: messages.length > 0 ? messages : ['자세를 유지하세요'],
-        corrections: {},
-        angles: {
-          wrist_cross: parseFloat(wristCross.toFixed(3)),
-          shoulder_y_diff: parseFloat(shoulderYDiff.toFixed(3))
-        },
-        has_warnings: hasWarnings
-      };
     }
 
-    messages.push('→ 왼팔이 보이지 않습니다. 카메라 앞으로 팔을 뻗어주세요');
     return {
-      status: 'warning',
-      messages: messages,
+      status: hasWarnings ? 'warning' : 'good',
+      messages: messages.length > 0 ? messages : ['자세를 유지하세요'],
       corrections: {},
-      angles: {},
-      has_warnings: true
+      angles: leftWrist && rightShoulder ? {
+        wrist_cross: parseFloat((rightShoulder.x - leftWrist.x).toFixed(3)),
+        shoulder_y_diff: parseFloat(shoulderYDiff.toFixed(3))
+      } : {},
+      has_warnings: hasWarnings
     };
   }
 
@@ -299,26 +282,17 @@ export class FeedbackEngine {
       } else {
         messages.push('→ 오른팔을 가슴 앞으로 교차시켜주세요');
       }
-
-      return {
-        status: hasWarnings ? 'warning' : 'good',
-        messages: messages.length > 0 ? messages : ['자세를 유지하세요'],
-        corrections: {},
-        angles: {
-          wrist_cross: parseFloat(wristCross.toFixed(3)),
-          shoulder_y_diff: parseFloat(shoulderYDiff.toFixed(3))
-        },
-        has_warnings: hasWarnings
-      };
     }
 
-    messages.push('→ 오른팔이 보이지 않습니다. 카메라 앞으로 팔을 뻗어주세요');
     return {
-      status: 'warning',
-      messages: messages,
+      status: hasWarnings ? 'warning' : 'good',
+      messages: messages.length > 0 ? messages : ['자세를 유지하세요'],
       corrections: {},
-      angles: {},
-      has_warnings: true
+      angles: rightWrist && leftShoulder ? {
+        wrist_cross: parseFloat((rightWrist.x - leftShoulder.x).toFixed(3)),
+        shoulder_y_diff: parseFloat(shoulderYDiff.toFixed(3))
+      } : {},
+      has_warnings: hasWarnings
     };
   }
 
